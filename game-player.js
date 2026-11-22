@@ -4,6 +4,9 @@ const gameTitle = gamePlayer.querySelector('#game-player-title');
 const playerPoster = gamePlayer.querySelector('.game-player-poster');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
+// The two shipped Unity templates already hide this footer on mobile.
+gameFrame.classList.toggle('unity-desktop', !/iPhone|iPad|iPod|Android/i.test(navigator.userAgent));
+
 function animateGameOpening(playLink, coverBounds) {
     const playerBounds = gamePlayer.getBoundingClientRect();
     const originWidth = coverBounds.width * 0.64;

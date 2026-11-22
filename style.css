@@ -463,6 +463,17 @@ h1 span, .section-content h2 span, .about h2 span {
     background: var(--background);
 }
 
+.game-player-frame.unity-desktop:not(:fullscreen) {
+    /* The centered Unity template puts its 38px footer below the canvas. The last 20px belong to itch. */
+    --itch-footer-top: calc(100% - 20px);
+    --unity-footer-top: min(calc(50% + 273px), var(--itch-footer-top));
+    --unity-footer-bottom: min(calc(50% + 312px), var(--itch-footer-top));
+    clip-path: polygon(
+        0 0, 100% 0, 100% var(--unity-footer-top), 0 var(--unity-footer-top),
+        0 var(--unity-footer-bottom), 100% var(--unity-footer-bottom), 100% 100%, 0 100%
+    );
+}
+
 .workbench-list {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
