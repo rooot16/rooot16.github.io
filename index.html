@@ -125,7 +125,13 @@
                 <button class="game-player-close" type="submit" aria-label="Close game" title="Close game" autofocus></button>
             </form>
         </div>
-        <iframe class="game-player-frame" title="Game" allow="autoplay; fullscreen *; gamepad" allowfullscreen></iframe>
+        <div class="game-player-screen">
+            <iframe class="game-player-frame" title="Game" allow="autoplay; fullscreen *; gamepad" allowfullscreen></iframe>
+        </div>
+        <div class="game-player-controls">
+            <a class="game-player-source" target="_blank" rel="noopener" aria-label="Open original game on itch.io">itch.io</a>
+            <button class="game-player-fullscreen" type="button">Fullscreen</button>
+        </div>
         <img class="game-player-poster" alt="" aria-hidden="true">
     </dialog>
 

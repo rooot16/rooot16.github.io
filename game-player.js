@@ -1,6 +1,9 @@
 const gamePlayer = document.querySelector('#game-player');
+const gameScreen = gamePlayer.querySelector('.game-player-screen');
 const gameFrame = gamePlayer.querySelector('iframe');
 const gameTitle = gamePlayer.querySelector('#game-player-title');
+const gameSource = gamePlayer.querySelector('.game-player-source');
+const fullscreenButton = gamePlayer.querySelector('.game-player-fullscreen');
 const playerPoster = gamePlayer.querySelector('.game-player-poster');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -41,6 +44,7 @@ for (const playLink of document.querySelectorAll('[data-game-embed]')) {
         const title = playLink.closest('.game-card').querySelector('h3').textContent;
         gameTitle.textContent = title;
         gameFrame.title = title;
+        gameSource.href = playLink.href;
         gamePlayer.style.setProperty('--game-ratio', playLink.dataset.gameAspect);
         gameFrame.src = playLink.dataset.gameEmbed;
         gamePlayer.showModal();
@@ -50,9 +54,28 @@ for (const playLink of document.querySelectorAll('[data-game-embed]')) {
     });
 }
 
+function setPlayerExpanded(expanded) {
+    gamePlayer.classList.toggle('is-expanded', expanded);
+    fullscreenButton.textContent = expanded ? 'Restore' : 'Fullscreen';
+}
+
+fullscreenButton.addEventListener('click', async () => {
+    if (gamePlayer.classList.contains('is-expanded')) {
+        setPlayerExpanded(false);
+        return;
+    }
+
+    try {
+        await gameScreen.requestFullscreen();
+    } catch {
+        setPlayerExpanded(true);
+    }
+});
+
 gamePlayer.addEventListener('close', () => {
     for (const animation of gamePlayer.getAnimations({ subtree: true })) {
         animation.cancel();
     }
+    setPlayerExpanded(false);
     gameFrame.removeAttribute('src');
 });
