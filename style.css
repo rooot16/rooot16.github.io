@@ -379,7 +379,7 @@ h1 span, .section-content h2 span, .about h2 span {
 }
 
 .game-player {
-    --game-ratio: 1.777778;
+    --game-ratio: 1.6;
     width: min(72rem, calc(100% - 1.5rem), max(26rem, calc((100dvh - 8.5rem) * var(--game-ratio))));
     max-height: calc(100dvh - 1.5rem);
     padding: 0;
@@ -495,13 +495,29 @@ h1 span, .section-content h2 span, .about h2 span {
     border-radius: 0;
 }
 
-.game-player-frame {
+.game-player-viewport {
+    /* Both Unity builds use a 960 × 600 canvas. Clip the chrome outside it. */
     position: absolute;
-    inset: 0;
-    width: 100%;
-    /* Give the official embed's footer space below the visible game area. */
-    height: calc(100% + 20px);
+    top: 50%;
+    left: 50%;
+    width: 960px;
+    height: 600px;
+    overflow: clip;
+    transform: translate(-50%, -50%) scale(var(--canvas-scale, 1));
+}
+
+.game-player-frame {
+    /* The embed adds a 1px inset and a 20px bar. The Unity desktop footer takes 42px. */
+    position: absolute;
+    top: -1px;
+    left: -1px;
+    width: calc(100% + 2px);
+    height: calc(100% + 63px);
     border: 0;
+}
+
+.game-player-viewport.unity-mobile .game-player-frame {
+    height: calc(100% + 21px);
 }
 
 .game-player-controls {

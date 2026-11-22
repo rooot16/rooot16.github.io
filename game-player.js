@@ -1,11 +1,28 @@
 const gamePlayer = document.querySelector('#game-player');
 const gameScreen = gamePlayer.querySelector('.game-player-screen');
+const gameViewport = gameScreen.querySelector('.game-player-viewport');
 const gameFrame = gamePlayer.querySelector('iframe');
 const gameTitle = gamePlayer.querySelector('#game-player-title');
 const gameSource = gamePlayer.querySelector('.game-player-source');
 const fullscreenButton = gamePlayer.querySelector('.game-player-fullscreen');
 const playerPoster = gamePlayer.querySelector('.game-player-poster');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+// Both uploaded Unity templates omit their footer on these mobile user agents.
+if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) {
+    gameViewport.classList.add('unity-mobile');
+}
+
+function fitGameCanvas() {
+    if (!gamePlayer.open) {
+        return;
+    }
+
+    const scale = Math.min(gameScreen.clientWidth / gameViewport.offsetWidth, gameScreen.clientHeight / gameViewport.offsetHeight);
+    gameViewport.style.setProperty('--canvas-scale', scale);
+}
+
+new ResizeObserver(fitGameCanvas).observe(gameScreen);
 
 function animateGameOpening(playLink, coverBounds) {
     const playerBounds = gamePlayer.getBoundingClientRect();
@@ -45,9 +62,9 @@ for (const playLink of document.querySelectorAll('[data-game-embed]')) {
         gameTitle.textContent = title;
         gameFrame.title = title;
         gameSource.href = playLink.href;
-        gamePlayer.style.setProperty('--game-ratio', playLink.dataset.gameAspect);
         gameFrame.src = playLink.dataset.gameEmbed;
         gamePlayer.showModal();
+        fitGameCanvas();
         if (!reducedMotion.matches) {
             animateGameOpening(playLink, coverBounds);
         }
