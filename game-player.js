@@ -42,9 +42,6 @@ for (const playLink of document.querySelectorAll('[data-game-embed]')) {
         event.preventDefault();
         const coverBounds = playLink.getBoundingClientRect();
         const title = playLink.closest('.game-card').querySelector('h3').textContent;
-        const { embedWidth, embedHeight } = playLink.dataset;
-        gamePlayer.style.setProperty('--embed-width', embedWidth ?? '');
-        gamePlayer.style.setProperty('--embed-height', embedHeight ?? '');
         gameTitle.textContent = title;
         gameFrame.title = title;
         gameFrame.src = playLink.dataset.gameEmbed;
