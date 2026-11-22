@@ -36,10 +36,6 @@ a:hover {
     color: var(--lime);
 }
 
-button {
-    font: inherit;
-}
-
 :focus-visible {
     outline: 3px solid var(--lime);
     outline-offset: 4px;
@@ -137,10 +133,10 @@ nav a {
 
 .hero {
     display: grid;
-    grid-template-columns: 1fr minmax(0, 1.08fr);
-    align-items: center;
-    gap: clamp(2rem, 6vw, 5.5rem);
-    padding-block: clamp(3.25rem, 7vw, 6.25rem);
+    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+    align-items: end;
+    gap: clamp(1.25rem, 5vw, 4rem);
+    padding-block: clamp(2.75rem, 6vw, 5rem);
 }
 
 .eyebrow {
@@ -154,10 +150,10 @@ nav a {
 }
 
 .hero h1 {
-    margin-block: 0.9rem 1.3rem;
-    font-size: clamp(4.6rem, 9.4vw, 8.5rem);
-    line-height: 0.83;
-    letter-spacing: -0.085em;
+    margin-top: 0.65rem;
+    font-size: clamp(3.25rem, 8.1vw, 7.6rem);
+    line-height: 0.95;
+    letter-spacing: -0.075em;
 }
 
 h1 span, .section-content h2 span, .about h2 span {
@@ -165,8 +161,8 @@ h1 span, .section-content h2 span, .about h2 span {
 }
 
 .hero-intro {
-    max-width: 29ch;
-    margin-bottom: 1.65rem;
+    max-width: 33ch;
+    margin-bottom: 1rem;
     color: var(--muted);
     font-size: clamp(1.1rem, 2vw, 1.35rem);
     line-height: 1.45;
@@ -202,140 +198,6 @@ h1 span, .section-content h2 span, .about h2 span {
     height: 0.75em;
     background: currentColor;
     clip-path: polygon(0 0, 100% 50%, 0 100%);
-}
-
-.trainer {
-    display: grid;
-    gap: 0.8rem;
-    padding: clamp(0.75rem, 2.5vw, 1.25rem);
-    border: 1px solid #716588;
-    border-radius: 1rem;
-    background: #302941;
-    box-shadow: 0.45rem 0.55rem 0 #0e0d14, inset 0 1px 0 #716588;
-}
-
-.trainer[hidden] {
-    display: none;
-}
-
-.trainer-heading {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 0.15rem 0.75rem;
-    padding-inline: 0.15rem;
-}
-
-.trainer-heading h2 {
-    font: 600 0.95rem var(--mono);
-}
-
-.trainer-heading a {
-    color: var(--lavender);
-    font: 500 0.82rem var(--mono);
-}
-
-.trainer-heading a:hover {
-    color: var(--lime);
-}
-
-.trainer-screen {
-    display: grid;
-    align-content: center;
-    justify-items: center;
-    gap: 1.2rem;
-    min-height: 13rem;
-    padding: 1rem 0.65rem;
-    border: 1px solid #584574;
-    border-radius: 0.55rem;
-    background:
-        repeating-linear-gradient(transparent 0 4px, #13102155 4px 5px),
-        radial-gradient(ellipse at 50% 35%, #31234f, #171225 85%);
-    box-shadow: inset 0 0 1.15rem #0e0d19;
-    text-align: center;
-}
-
-.trainer-instruction {
-    max-width: 29ch;
-    color: var(--muted);
-    font: 400 0.88rem/1.5 var(--mono);
-}
-
-.combo-sequence {
-    display: flex;
-    gap: clamp(0.45rem, 2vw, 0.8rem);
-    list-style-type: none;
-    margin: 0;
-    padding: 0;
-}
-
-/* Game controls use a symbol font for consistent arrow glyphs. */
-.combo-step, .trainer-controls [data-key] {
-    font-family: "Segoe UI Symbol", system-ui, sans-serif;
-}
-
-.combo-step {
-    display: grid;
-    place-items: center;
-    width: clamp(2.8rem, 8vw, 4.1rem);
-    aspect-ratio: 1;
-    border: 1px solid #655779;
-    border-radius: 0.35rem;
-    background: #262136;
-    color: var(--lavender);
-    font-size: clamp(1.45rem, 3vw, 2.15rem);
-    line-height: 1;
-}
-
-.combo-step[aria-current="step"] {
-    border-color: var(--lime);
-    color: var(--lime);
-    box-shadow: 0 0 0.75rem #d2f97e33, inset 0 -0.2rem 0 var(--lime);
-}
-
-.combo-step.is-matched {
-    border-color: var(--lime);
-    background: var(--lime);
-    color: #211936;
-}
-
-.trainer-status {
-    min-height: 1.35em;
-    color: var(--lime);
-    font: 500 0.88rem/1.35 var(--mono);
-}
-
-.trainer-controls {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-}
-
-.trainer-controls button {
-    min-width: 2.75rem;
-    min-height: 2.75rem;
-    padding: 0.2rem 0.65rem;
-    border: 1px solid #75658a;
-    border-radius: 0.35rem;
-    color: var(--text);
-    background: #201b2b;
-    box-shadow: 0 0.16rem 0 #131019;
-    cursor: pointer;
-}
-
-.trainer-controls [data-key] {
-    font-size: 1.2rem;
-}
-
-.trainer-controls button:is(:hover, :active) {
-    border-color: var(--lime);
-    color: var(--lime);
-}
-
-.trainer-controls .reset-combo {
-    margin-left: auto;
-    font: 500 0.82rem var(--mono);
 }
 
 .games {
@@ -534,11 +396,7 @@ h1 span, .section-content h2 span, .about h2 span {
     }
 
     .hero h1 {
-        font-size: clamp(4.1rem, 13vw, 7rem);
-    }
-
-    .hero h1 br {
-        display: none;
+        font-size: clamp(3.25rem, 10vw, 5.5rem);
     }
 
     .workbench-list {
