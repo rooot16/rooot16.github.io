@@ -503,7 +503,9 @@ h1 span, .section-content h2 span, .about h2 span {
     width: 960px;
     height: 600px;
     overflow: clip;
-    transform: translate(-50%, -50%) scale(var(--canvas-scale, 1));
+    transform: translate(-50%, -50%);
+    /* Frame zoom lets Unity render at the new pixel density. */
+    zoom: var(--canvas-scale, 1);
 }
 
 .game-player-frame {
