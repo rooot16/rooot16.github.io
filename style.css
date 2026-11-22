@@ -379,8 +379,7 @@ h1 span, .section-content h2 span, .about h2 span {
 }
 
 .game-player {
-    --game-ratio: 1.6;
-    width: min(72rem, calc(100% - 1.5rem), max(26rem, calc((100dvh - 8.5rem) * var(--game-ratio))));
+    width: min(var(--itch-width), calc(100% - 1.5rem), max(26rem, calc((100dvh - 8.5rem) * var(--itch-aspect-ratio))));
     max-height: calc(100dvh - 1.5rem);
     padding: 0;
     border: 0;
@@ -478,9 +477,9 @@ h1 span, .section-content h2 span, .about h2 span {
 
 .game-player-screen {
     position: relative;
-    aspect-ratio: var(--game-ratio);
+    aspect-ratio: var(--itch-aspect-ratio);
     overflow: clip;
-    border: 1px solid var(--border);
+    outline: 1px solid var(--border);
     border-radius: 0.55rem;
     background: var(--background);
 }
@@ -491,7 +490,7 @@ h1 span, .section-content h2 span, .about h2 span {
 
 .game-player-screen:fullscreen {
     aspect-ratio: auto;
-    border: 0;
+    outline: none;
     border-radius: 0;
 }
 
@@ -503,7 +502,7 @@ h1 span, .section-content h2 span, .about h2 span {
     width: 960px;
     height: 600px;
     overflow: clip;
-    transform: translate(-50%, -50%);
+    transform: translate(-50%, -50%) scale(var(--canvas-fit-x, 1), var(--canvas-fit-y, 1));
     /* Frame zoom lets Unity render at the new pixel density. */
     zoom: var(--canvas-scale, 1);
 }

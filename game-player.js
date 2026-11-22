@@ -7,6 +7,7 @@ const gameSource = gamePlayer.querySelector('.game-player-source');
 const fullscreenButton = gamePlayer.querySelector('.game-player-fullscreen');
 const playerPoster = gamePlayer.querySelector('.game-player-poster');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+let itchAspectRatio;
 
 // Both uploaded Unity templates omit their footer on these mobile user agents.
 if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) {
@@ -18,8 +19,15 @@ function fitGameCanvas() {
         return;
     }
 
-    const scale = Math.min(gameScreen.clientWidth / gameViewport.offsetWidth, gameScreen.clientHeight / gameViewport.offsetHeight);
-    gameViewport.style.setProperty('--canvas-scale', scale);
+    const viewportWidth = Math.min(gameScreen.clientWidth, gameScreen.clientHeight * itchAspectRatio);
+    const viewportHeight = viewportWidth / itchAspectRatio;
+    const scaleX = viewportWidth / gameViewport.offsetWidth;
+    const scaleY = viewportHeight / gameViewport.offsetHeight;
+    // Render enough pixels on both axes before fitting the fixed Unity canvas to the itch viewport.
+    const zoom = Math.max(scaleX, scaleY);
+    gameViewport.style.setProperty('--canvas-scale', zoom);
+    gameViewport.style.setProperty('--canvas-fit-x', scaleX / zoom);
+    gameViewport.style.setProperty('--canvas-fit-y', scaleY / zoom);
 }
 
 new ResizeObserver(fitGameCanvas).observe(gameScreen);
@@ -59,6 +67,11 @@ for (const playLink of document.querySelectorAll('[data-game-embed]')) {
         event.preventDefault();
         const coverBounds = playLink.getBoundingClientRect();
         const title = playLink.closest('.game-card').querySelector('h3').textContent;
+        const itchWidth = Number(playLink.dataset.itchWidth);
+        const itchHeight = Number(playLink.dataset.itchHeight);
+        itchAspectRatio = itchWidth / itchHeight;
+        gamePlayer.style.setProperty('--itch-width', `${itchWidth}px`);
+        gamePlayer.style.setProperty('--itch-aspect-ratio', itchAspectRatio);
         gameTitle.textContent = title;
         gameFrame.title = title;
         gameSource.href = playLink.href;
@@ -86,6 +99,13 @@ fullscreenButton.addEventListener('click', async () => {
         await gameScreen.requestFullscreen();
     } catch {
         setPlayerExpanded(true);
+    }
+});
+
+gamePlayer.addEventListener('cancel', (event) => {
+    if (document.fullscreenElement === gameScreen) {
+        event.preventDefault();
+        document.exitFullscreen();
     }
 });
 
