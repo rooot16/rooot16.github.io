@@ -87,32 +87,15 @@ a:hover {
 }
 
 .brand {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.7rem;
     font: 600 1.05rem var(--mono);
 }
 
-.brand-mark {
-    display: grid;
-    place-items: center;
-    width: 1.9rem;
-    height: 1.9rem;
-    color: var(--background);
-    background: var(--lime);
-    border-radius: 0.3rem;
-}
-
-.brand-mark::before, .pixel-spark {
+.pixel-spark {
     display: block;
     width: 0.95rem;
     aspect-ratio: 1;
     background: currentColor;
     clip-path: polygon(33% 0, 67% 0, 67% 33%, 100% 33%, 100% 67%, 67% 67%, 67% 100%, 33% 100%, 33% 67%, 0 67%, 0 33%, 33% 33%);
-}
-
-.brand-mark::before {
-    content: "";
 }
 
 nav {
