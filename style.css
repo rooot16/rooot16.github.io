@@ -206,8 +206,41 @@ h1 span, .section-content h2 span, .about h2 span {
 }
 
 .games {
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
     border-block: 1px solid var(--border);
     background: #1a1723;
+}
+
+.games::before, .games::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: -2rem;
+    background-position: center;
+    background-size: cover;
+    filter: blur(32px);
+    opacity: 0;
+    transition: opacity 260ms ease-out;
+    pointer-events: none;
+}
+
+.games::before {
+    background-image: url("assets/count-down-dungeon.png");
+}
+
+.games::after {
+    background-color: #bd8fa2;
+    background-image: url("assets/time-to-tango.png");
+}
+
+.games:has(.dungeon-cover:is(:hover, :focus-visible))::before {
+    opacity: 0.54;
+}
+
+.games:has(.tango-cover:is(:hover, :focus-visible))::after {
+    opacity: 0.24;
 }
 
 .section-content {
@@ -244,42 +277,83 @@ h1 span, .section-content h2 span, .about h2 span {
     --game-accent: var(--pink);
 }
 
-.game-cover, .tango-cover {
-    display: block;
-    width: 100%;
-    height: auto;
-    aspect-ratio: 2.1;
-    border-bottom: 1px solid var(--border);
-}
-
-.dungeon-cover {
-    object-fit: cover;
-    background: #110934;
-}
-
-.tango-cover {
+.game-preview {
+    position: relative;
     display: grid;
     grid-template-rows: minmax(0, 1fr);
     place-items: center;
     overflow: hidden;
+    width: 100%;
+    aspect-ratio: 2.1;
+    border-bottom: 1px solid var(--border);
+}
+
+.game-preview:focus-visible {
+    outline-offset: -3px;
+}
+
+.game-preview img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.dungeon-cover {
+    background: #110934;
+}
+
+.tango-cover {
     background:
         linear-gradient(135deg, transparent 62%, #ffffff2e 62% 63%, transparent 63% 66%, #ffffff2e 66% 67%, transparent 67%),
         #ddabbd;
 }
 
 .tango-cover img {
-    display: block;
     width: auto;
     max-width: 90%;
-    height: 100%;
     object-fit: contain;
 }
 
+.game-preview::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgb(10 9 16 / 30%);
+    opacity: 0;
+    transition: opacity 180ms ease-out;
+}
+
+.game-preview-play {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    color: var(--background);
+    background: var(--lime);
+    box-shadow: 0 0.15rem 0.6rem #11093466;
+    opacity: 0;
+    transform: translateY(0.2rem) scale(0.95);
+    transition: opacity 180ms ease-out, transform 180ms ease-out;
+}
+
+.game-preview-play .play-icon {
+    margin-left: 0.12rem;
+}
+
+.game-preview:is(:hover, :focus-visible)::before,
+.game-preview:is(:hover, :focus-visible) .game-preview-play {
+    opacity: 1;
+}
+
+.game-preview:is(:hover, :focus-visible) .game-preview-play {
+    transform: none;
+}
+
 .game-copy {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
+    display: grid;
     gap: 0.55rem;
     padding: clamp(1rem, 3vw, 1.6rem);
 }
@@ -304,21 +378,6 @@ h1 span, .section-content h2 span, .about h2 span {
     color: var(--muted);
 }
 
-.game-copy > p:not(.game-meta) {
-    flex: 1;
-    margin-bottom: 0.6rem;
-}
-
-.button-game {
-    border-color: var(--game-accent);
-    color: var(--game-accent);
-}
-
-.button-game:hover {
-    color: var(--background);
-    background: var(--game-accent);
-}
-
 .game-player {
     --game-ratio: 1.777778;
     width: min(72rem, calc(100% - 1.5rem), max(26rem, calc((100dvh - 7rem) * var(--game-ratio))));
@@ -328,10 +387,30 @@ h1 span, .section-content h2 span, .about h2 span {
     border-radius: 0.7rem;
     color: var(--text);
     background: var(--panel);
+    transform-origin: top left;
 }
 
 .game-player::backdrop {
     background: rgb(10 9 16 / 85%);
+}
+
+.game-player[open]::backdrop {
+    animation: game-backdrop-in 320ms ease-out;
+}
+
+@keyframes game-backdrop-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.game-player-poster {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
+    opacity: 0;
+    pointer-events: none;
 }
 
 .game-player-bar, .game-player-actions {
@@ -445,6 +524,27 @@ h1 span, .section-content h2 span, .about h2 span {
     padding-block: 1.75rem;
     color: var(--muted);
     font: 400 0.82rem/1.4 var(--mono);
+}
+
+@media (any-hover: none) {
+    .games::before, .games::after, .game-preview::before {
+        display: none;
+    }
+
+    .game-preview-play {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .games::before, .games::after, .game-preview::before, .game-preview-play {
+        transition: none;
+    }
+
+    .game-player[open]::backdrop {
+        animation: none;
+    }
 }
 
 @media (max-width: 49rem) {
