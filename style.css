@@ -319,6 +319,58 @@ h1 span, .section-content h2 span, .about h2 span {
     background: var(--game-accent);
 }
 
+.game-player {
+    --game-ratio: 1.777778;
+    width: min(72rem, calc(100% - 1.5rem), max(26rem, calc((100dvh - 7rem) * var(--game-ratio))));
+    max-height: calc(100dvh - 1.5rem);
+    padding: 0;
+    border: 1px solid var(--border);
+    border-radius: 0.7rem;
+    color: var(--text);
+    background: var(--panel);
+}
+
+.game-player::backdrop {
+    background: rgb(10 9 16 / 85%);
+}
+
+.game-player-bar, .game-player-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem 1rem;
+}
+
+.game-player-bar {
+    justify-content: space-between;
+    padding: 0.5rem 0.85rem;
+}
+
+.game-player-bar h2 {
+    font-size: clamp(1rem, 2.5vw, 1.35rem);
+    line-height: 1.25;
+}
+
+.game-player-source {
+    color: var(--muted);
+    font-size: 0.875rem;
+}
+
+.game-player-close {
+    color: inherit;
+    background: var(--background);
+    font: inherit;
+    cursor: pointer;
+}
+
+.game-player-frame {
+    display: block;
+    width: 100%;
+    aspect-ratio: var(--game-ratio);
+    border: 0;
+    background: var(--background);
+}
+
 .workbench-list {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
