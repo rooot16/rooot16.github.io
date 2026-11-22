@@ -1,5 +1,6 @@
 :root {
     color-scheme: dark;
+    scroll-padding-top: 4.75rem;
     --background: #14131c;
     --panel: #211e2d;
     --border: #494358;
@@ -66,7 +67,11 @@ a:hover {
 }
 
 .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 1;
     border-bottom: 1px solid var(--border);
+    background: var(--background);
 }
 
 .header-inner {
@@ -410,6 +415,10 @@ h1 span, .section-content h2 span, .about h2 span {
 }
 
 @media (max-width: 34rem) {
+    :root {
+        scroll-padding-top: 6.25rem;
+    }
+
     .shell {
         width: calc(100% - 2rem);
     }
