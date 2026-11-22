@@ -1,99 +1,141 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Zeyuan Song, also known as SilverHawk16. Play my game jam projects and explore my gameplay programming work.">
+    <meta name="theme-color" content="#14131c">
+    <title>SilverHawk16 | Zeyuan Song</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
-    <script src="script.js"></script>
-
-    <title>Zeyuan Song Portfolio</title>
-
+    <script src="script.js" defer></script>
 </head>
-
-<body>
-
-    <nav>
-
-        <div class="logo">
-            Zeyuan Song
+<body id="top">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+        <div class="shell header-inner">
+            <a class="brand" href="#top">
+                <span class="brand-mark" aria-hidden="true"></span>
+                SilverHawk16
+            </a>
+            <nav aria-label="Main navigation">
+                <a href="#games">Games</a>
+                <a href="#workbench">Workbench</a>
+                <a href="#about">About</a>
+            </nav>
+            <a class="header-link" href="https://silverhawk16.itch.io/">itch.io</a>
         </div>
+    </header>
 
-        <div class="nav-links">
-            <button onclick="showSection('about')">About Me</button>
-            <button onclick="showSection('portfolio')">Portfolio</button>
-            <button onclick="showSection('contact')">Contact</button>
-        </div>
-
-    </nav>
-
-
-    <section id="about" class="section active">
-
-        <div class="hero">
-
-            <h1>Zeyuan Song</h1>
-
-            <p>
-                Gameplay Programmer | Unity | Unreal Engine
-            </p>
-
-            <p>
-                Master of Science in Game Science and Design
-            </p>
-
-        </div>
-
-    </section>
-
-    <section id="portfolio" class="section">
-
-        <h2>Projects</h2>
-
-        <div class="card-container">
-
-            <div class="card">
-                <h3>Tower Defense</h3>
-                <p>
-                    2D Pixel Art Tower Defense built in Unity.
-                </p>
+    <main id="main">
+        <section class="hero shell" aria-labelledby="hero-title">
+            <div class="hero-copy">
+                <p class="eyebrow"><span class="pixel-spark" aria-hidden="true"></span> Gameplay programmer</p>
+                <h1 id="hero-title">Zeyuan<br> Song<span>.</span></h1>
+                <p class="hero-intro">I make indie games and prototype gameplay systems in Unity and Unreal Engine.</p>
+                <a class="button button-primary" href="#games"><span class="play-icon" aria-hidden="true"></span> Browse games</a>
             </div>
 
-            <div class="card">
-                <h3>Emergent Pursuit</h3>
-                <p>
-                    Adaptive AI and Immersion Research Project.
-                </p>
+            <div class="trainer" id="combo-trainer" hidden>
+                <div class="trainer-heading">
+                    <h2>Combo trainer</h2>
+                    <a href="#count-down-dungeon">Count Down Dungeon</a>
+                </div>
+                <div class="trainer-screen">
+                    <p class="trainer-instruction" id="combo-instructions">Tap the buttons or focus one and use your arrow keys.</p>
+                    <ol class="combo-sequence" aria-label="Combo sequence"></ol>
+                    <p class="trainer-status" role="status"></p>
+                </div>
+                <div class="trainer-controls" role="group" aria-label="Combo controls" aria-describedby="combo-instructions">
+                    <button type="button" data-key="ArrowLeft" aria-label="Left">←</button>
+                    <button type="button" data-key="ArrowUp" aria-label="Up">↑</button>
+                    <button type="button" data-key="ArrowDown" aria-label="Down">↓</button>
+                    <button type="button" data-key="ArrowRight" aria-label="Right">→</button>
+                    <button type="button" class="reset-combo">Reset</button>
+                </div>
             </div>
+        </section>
 
-            <div class="card">
-                <h3>DX11 Renderer</h3>
-                <p>
-                    Custom C++ Renderer with Shadow Mapping.
-                </p>
+        <section class="games" id="games" aria-labelledby="games-title">
+            <div class="shell section-content">
+                <h2 id="games-title">Pick a game<span>.</span></h2>
+                <div class="game-grid">
+                    <article class="game-card" id="count-down-dungeon">
+                        <img class="game-cover dungeon-cover" src="assets/count-down-dungeon.png" width="2299" height="1274" alt="A pixel ghost and a blue slime flank the Count Down Dungeon title">
+                        <div class="game-copy">
+                            <p class="game-meta">GMTK Game Jam 2026 <span aria-hidden="true">/</span> Unity</p>
+                            <h3>Count Down Dungeon</h3>
+                            <p>Your health is a timer. Hit directional combos to land attacks, dodge enemies, and earn back precious seconds.</p>
+                            <a class="button button-game" href="https://silverhawk16.itch.io/count-down-dungeon" aria-label="Play Count Down Dungeon on itch.io"><span class="play-icon" aria-hidden="true"></span> Play on itch.io</a>
+                        </div>
+                    </article>
+
+                    <article class="game-card tango-card">
+                        <div class="tango-cover">
+                            <img src="assets/time-to-tango.png" width="727" height="654" alt="Raymond Coon, the low-poly raccoon from Time To Tango">
+                        </div>
+                        <div class="game-copy">
+                            <p class="game-meta">Juniper Dev Game Jam <span aria-hidden="true">/</span> Team project</p>
+                            <h3>Time To Tango</h3>
+                            <p>Play a noir raccoon who punches, spins, and flings whatever he can grab. Made with SaphF, War Pancake, Maizapan, and BoringShark.</p>
+                            <a class="button button-game" href="https://rsolana.itch.io/time-to-tango" aria-label="Play Time To Tango on itch.io"><span class="play-icon" aria-hidden="true"></span> Play on itch.io</a>
+                        </div>
+                    </article>
+                </div>
             </div>
+        </section>
 
-        </div>
+        <section class="shell section-content" id="workbench" aria-labelledby="workbench-title">
+            <h2 id="workbench-title">Workbench<span>.</span></h2>
+            <ul class="workbench-list">
+                <li>
+                    <h3>DX11 Renderer</h3>
+                    <p>A C++ level renderer with shadow mapping, a toggleable minimap, and hot-swappable levels.</p>
+                    <a href="https://github.com/rooot16/DX11-Renderer" aria-label="DX11 Renderer source on GitHub">View source</a>
+                </li>
+                <li>
+                    <h3>BlockTopia</h3>
+                    <p>A team-built falling-block game. I worked on shadows, UI shaders, and the high-score screen.</p>
+                    <a href="https://github.com/rooot16/Tetris_DX11-Rendering" aria-label="BlockTopia source on GitHub">View source</a>
+                </li>
+                <li>
+                    <h3>Unity Facility Prototype</h3>
+                    <p>A Unity team prototype where body temperature determines whether turrets can spot you. I worked on grayboxing, lighting, and environment assets.</p>
+                    <a href="https://github.com/rooot16/GSND6250-Final-Project" aria-label="Unity Facility Prototype source on GitHub">View source</a>
+                </li>
+                <li>
+                    <h3>Game AI Coursework</h3>
+                    <p>Unreal Engine coursework exploring pathfinding, perception, and behavior trees.</p>
+                    <a href="https://github.com/rooot16/CS5150-Game-Artificial-Intelligence" aria-label="Game AI Coursework repository on GitHub">View repository</a>
+                </li>
+                <li>
+                    <h3>Tower Defense</h3>
+                    <p>A 2D pixel-art tower defense project built in Unity.</p>
+                </li>
+                <li>
+                    <h3>Emergent Pursuit</h3>
+                    <p>A research project on adaptive AI and player immersion.</p>
+                </li>
+            </ul>
+        </section>
 
-    </section>
+        <section class="shell about" id="about" aria-labelledby="about-title">
+            <div>
+                <h2 id="about-title">About me<span>.</span></h2>
+                <p>I’m Zeyuan Song, a gameplay programmer with a Master of Science in Game Science and Design. My projects span game jams, adaptive AI research, and graphics programming.</p>
+            </div>
+            <div class="about-links">
+                <a class="button button-outline" href="https://github.com/rooot16">GitHub</a>
+                <a class="button button-outline" href="https://silverhawk16.itch.io/">itch.io profile</a>
+            </div>
+        </section>
+    </main>
 
-    <section id="contact" class="section">
-
-        <h2>Contact</h2>
-
-        <div class="contact-item">
-            Email: your@email.com
-        </div>
-
-        <div class="contact-item">
-            GitHub: github.com/yourname
-        </div>
-
-        <div class="contact-item">
-            LinkedIn: linkedin.com/in/yourname
-        </div>
-
-    </section>
+    <footer class="shell footer-inner">
+        <span>SilverHawk16 · Zeyuan Song</span>
+        <a href="#top">Back to top</a>
+    </footer>
 </body>
-
 </html>
