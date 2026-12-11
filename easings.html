@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Preview 31 animation easing curves and copy a CSS timing function.">
+    <meta name="theme-color" content="#14131c">
+    <title>Easing Explorer | SilverHawk16</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="easings.css">
+    <script src="easings.js" defer></script>
+</head>
+<body id="top" class="easing-body">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+        <div class="shell header-inner">
+            <a class="brand" href="index.html">Home Page</a>
+            <nav aria-label="Main navigation">
+                <a href="index.html#games">Games</a>
+                <a href="index.html#workbench">Workbench</a>
+                <a class="easing-tools-link" href="tools.html">Tools</a>
+                <a href="index.html#about">About</a>
+            </nav>
+            <a class="header-link" href="https://silverhawk16.itch.io/">itch.io</a>
+        </div>
+    </header>
+
+    <main class="shell easing-page" id="main">
+        <div class="easing-heading">
+            <a class="easing-tools-link" href="tools.html">← All tools</a>
+            <h1>Easing Explorer<span>.</span></h1>
+            <p>Compare how curves change the pace of an animation.</p>
+        </div>
+
+        <div class="easing-layout">
+            <section class="easing-library" aria-labelledby="easing-library-title">
+                <h2 id="easing-library-title">Curve Library</h2>
+                <div id="easing-linear-choice"></div>
+                <table class="easing-families">
+                    <thead>
+                        <tr><th scope="col">Family</th><th scope="col">In</th><th scope="col">Out</th><th scope="col">In Out</th></tr>
+                    </thead>
+                    <tbody id="easing-families"></tbody>
+                </table>
+                <noscript><p>Enable JavaScript to explore easing curves.</p></noscript>
+            </section>
+
+            <section id="easing-detail" class="easing-detail" aria-labelledby="easing-name">
+                <div class="easing-detail-header">
+                    <h2 id="easing-name">easeInOutCubic</h2>
+                    <button id="easing-replay" type="button">Replay</button>
+                </div>
+                <svg class="easing-graph" viewBox="0 0 600 280" role="img" aria-labelledby="easing-graph-title">
+                    <title id="easing-graph-title">easeInOutCubic compared with linear easing</title>
+                    <path id="easing-guides" class="easing-guides"></path>
+                    <path id="easing-reference" class="easing-reference"></path>
+                    <path id="easing-curve" class="easing-curve"></path>
+                    <circle id="easing-dot" class="easing-dot" r="5"></circle>
+                    <text x="28" y="20">Progress</text>
+                    <text x="572" y="265" text-anchor="end">Time</text>
+                </svg>
+
+                <div class="easing-track" aria-hidden="true"><span id="easing-marker"></span></div>
+                <div class="easing-controls">
+                    <label for="easing-progress">Time <output id="easing-progress-value" for="easing-progress">0%</output>
+                        <input id="easing-progress" type="range" min="0" max="100" value="0">
+                    </label>
+                    <label for="easing-duration">Duration <output id="easing-duration-value" for="easing-duration">1.0 s</output>
+                        <input id="easing-duration" type="range" min="200" max="3000" step="100" value="1000">
+                    </label>
+                </div>
+
+                <div class="easing-code-header">
+                    <label for="easing-code">CSS timing function</label>
+                    <button id="easing-copy" type="button">Copy CSS</button>
+                </div>
+                <textarea id="easing-code" rows="3" readonly spellcheck="false"></textarea>
+                <p class="easing-copy-status" id="easing-copy-status" role="status"></p>
+            </section>
+        </div>
+    </main>
+
+    <footer class="shell footer-inner">
+        <span>SilverHawk16 · Zeyuan Song</span>
+        <a href="#top">Back to top</a>
+    </footer>
+</body>
+</html>
