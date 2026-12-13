@@ -37,7 +37,7 @@ let renderRequest = 0;
 let settingsEdited = false;
 
 function reportStorageError() {
-    storageStatus.textContent = 'Could not save or restore this session in your browser.';
+    siteLanguage.setText(storageStatus, 'Could not save or restore this session in your browser.', '浏览器无法保存或恢复上次的编辑。');
     storageStatus.hidden = false;
 }
 
@@ -91,13 +91,15 @@ function estimateMaterialMaps(sourcePixels, tiled) {
             const red = sourcePixels[pixel];
             const green = sourcePixels[pixel + 1];
             const blue = sourcePixels[pixel + 2];
-            const chroma = Math.max(red, green, blue) - Math.min(red, green, blue);
+            const peak = Math.max(red, green, blue);
+            const saturation = peak ? (peak - Math.min(red, green, blue)) / peak : 0;
             const nearCavity = Math.max(0, (left + right + top + bottom) / 4 - center);
             const farCavity = Math.max(0, (farLeft + farRight + heights[farAbove + x] + heights[farBelow + x]) / 4 - center);
 
             const estimate = index * 3;
             estimates[estimate] = 72 + 0.62 * center - 0.11 * contrast;
-            estimates[estimate + 1] = 2.2 * Math.max(0, center - 156) * Math.max(0, 1 - chroma / 100);
+            // Favor bright, neutral colors without discarding midtones or tinted metals.
+            estimates[estimate + 1] = center * center / 255 * (1 - 0.65 * saturation);
             estimates[estimate + 2] = 255 - Math.min(220, 2 * nearCavity + 1.5 * farCavity);
         }
     }
@@ -140,8 +142,9 @@ function updateMaterialCanvas() {
 
 function updateMapPreview() {
     const isNormal = mapType.value === 'normal';
-    const mapLabel = mapType.selectedOptions[0].textContent;
-    outputLabel.textContent = `${mapLabel} map`;
+    const option = mapType.selectedOptions[0];
+    const name = siteLanguage.englishText(option.firstChild);
+    siteLanguage.setText(outputLabel, `${name} map`, `${option.dataset.zh}贴图`);
     normalOutput.hidden = !texture || !isNormal;
     materialOutput.hidden = !texture || isNormal;
     if (!texture || isNormal) {
@@ -243,7 +246,7 @@ async function loadNormalTexture(file, remember = true) {
     normalOutput.hidden = true;
     materialOutput.hidden = true;
     normalDownload.disabled = true;
-    normalStatus.textContent = 'Loading texture…';
+    siteLanguage.setText(normalStatus, 'Loading texture…', '正在载入纹理…');
 
     const url = URL.createObjectURL(file);
     try {
@@ -256,7 +259,7 @@ async function loadNormalTexture(file, remember = true) {
 
         const { naturalWidth: width, naturalHeight: height } = image;
         if (width > maxTextureSize || height > maxTextureSize) {
-            normalStatus.textContent = 'Choose a texture no larger than 4096 × 4096 pixels.';
+            siteLanguage.setText(normalStatus, 'Choose a texture no larger than 4096 × 4096 pixels.', '请选择不超过 4096 × 4096 像素的纹理。');
             return;
         }
 
@@ -280,9 +283,10 @@ async function loadNormalTexture(file, remember = true) {
             name: file.name.replace(/\.[^.]*$/, '') || 'texture',
         };
         renderTexture(sourcePixels);
+        document.querySelector('#normal-file-name').textContent = file.name;
         normalSource.hidden = false;
         normalDownload.disabled = false;
-        normalStatus.textContent = `${width} × ${height} px`;
+        siteLanguage.setText(normalStatus, `${width} × ${height} px`, `${width} × ${height} 像素`);
         if (remember) {
             normalToolStorage.saveTexture(file).catch(reportStorageError);
         }
@@ -291,7 +295,7 @@ async function loadNormalTexture(file, remember = true) {
             texture = null;
             normalOutput.hidden = true;
             materialOutput.hidden = true;
-            normalStatus.textContent = 'Could not open that texture. Try a PNG, JPEG, or WebP image.';
+            siteLanguage.setText(normalStatus, 'Could not open that texture. Try a PNG, JPEG, or WebP image.', '无法打开该纹理，请尝试 PNG、JPEG 或 WebP 图片。');
         }
     } finally {
         URL.revokeObjectURL(url);
@@ -375,7 +379,7 @@ normalDownload.addEventListener('click', () => {
             return;
         }
         if (!blob) {
-            normalStatus.textContent = 'Could not export the map. Try a smaller texture.';
+            siteLanguage.setText(normalStatus, 'Could not export the map. Try a smaller texture.', '无法导出贴图，请尝试较小的纹理。');
             return;
         }
 

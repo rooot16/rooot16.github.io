@@ -144,7 +144,8 @@ const normalLightingPreview = (() => {
             vec3 diffuse = (1.0 - fresnel) * (1.0 - metallic) * baseColor / PI;
 
             float falloff = 1.0 / (1.0 + 3.0 * dot(toLight, toLight));
-            vec3 direct = (diffuse + specular) * toLinear(u_color) * u_intensity * falloff * nDotL;
+            // Approximate cavity shading on the flat preview plane while retaining specular highlights.
+            vec3 direct = (diffuse * occlusion + specular) * toLinear(u_color) * u_intensity * falloff * nDotL;
             vec3 ambient = baseColor * u_ambient * (1.0 - 0.7 * metallic) * occlusion;
             gl_FragColor = vec4(toSrgb(clamp(direct + ambient, 0.0, 1.0)), albedo.a);
         }
@@ -182,7 +183,7 @@ const normalLightingPreview = (() => {
         }
         program = createProgram();
     } catch (error) {
-        empty.textContent = 'The lighting preview requires WebGL.';
+        siteLanguage.setText(empty, 'The lighting preview requires WebGL.', '光照预览需要浏览器支持 WebGL。');
         console.warn('Lighting preview could not start.', error);
         return { ...previewApi, setTextures() {} };
     }

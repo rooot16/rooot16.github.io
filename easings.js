@@ -143,7 +143,7 @@ function selectCurve(choice) {
     active = choice;
     active.button.setAttribute('aria-pressed', 'true');
     heading.textContent = active.name;
-    graphTitle.textContent = `${active.name} compared with linear easing`;
+    siteLanguage.setText(graphTitle, `${active.name} compared with linear easing`, `${active.name} 与线性动画的对比`);
     const x0 = mainPlot.left;
     const x1 = x0 + mainPlot.width;
     const y0 = graphY(0);
@@ -157,20 +157,25 @@ function selectCurve(choice) {
     const samples = active.points.filter((_, index) => index % 2 === 0).map((value) => Number(value.toFixed(4)));
     const timing = active.name === 'linear' ? 'linear' : `linear(${samples.join(', ')})`;
     code.value = `animation-timing-function: ${timing};`;
-    copyStatus.textContent = '';
+    siteLanguage.setText(copyStatus, '', '');
     setProgress(0);
 }
 
 const linear = createChoice('linear', (t) => t, 'Linear');
+siteLanguage.setText(linear.button.firstChild, 'Linear', '线性');
 document.querySelector('#easing-linear-choice').append(linear.button);
 const modes = ['In', 'Out', 'InOut'];
+const familyNames = {
+    Sine: '正弦', Quad: '二次', Cubic: '三次', Quart: '四次', Quint: '五次',
+    Expo: '指数', Circ: '圆形', Back: '回退', Elastic: '弹性', Bounce: '弹跳',
+};
 let initialCurve = linear;
 
 for (const [family, functions] of Object.entries(families)) {
     const row = library.insertRow();
     const familyLabel = document.createElement('th');
     familyLabel.scope = 'row';
-    familyLabel.textContent = family;
+    siteLanguage.setText(familyLabel, family, familyNames[family]);
     row.append(familyLabel);
     functions.forEach((ease, index) => {
         const choice = createChoice(`ease${modes[index]}${family}`, ease);
@@ -204,11 +209,12 @@ duration.addEventListener('input', () => {
 copy.addEventListener('click', async () => {
     try {
         await navigator.clipboard.writeText(code.value);
-        copyStatus.textContent = 'Copied CSS.';
+        siteLanguage.setText(copyStatus, 'Copied CSS.', '已复制 CSS。');
     } catch {
+        code.closest('details').open = true;
         code.focus();
         code.select();
-        copyStatus.textContent = 'The CSS is selected for copying.';
+        siteLanguage.setText(copyStatus, 'The CSS is selected for copying.', '已选中 CSS，请手动复制。');
     }
 });
 

@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Generate material maps from a texture and preview them under adjustable PBR lighting." data-zh-content="从一张纹理生成材质贴图，在可调节的 PBR 光照下预览效果。">
+    <meta name="theme-color" content="#14131c">
+    <title data-zh="材质贴图生成器 | rooot16">Texture to Material | rooot16</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=3">
+    <script src="language.js?v=3" defer></script>
+    <link rel="stylesheet" href="tools.css">
+    <script src="normal-state.js" defer></script>
+    <script src="normal-lighting.js" defer></script>
+    <script src="normal-map.js" defer></script>
+</head>
+<body id="top" class="tools-body">
+    <a class="skip-link" href="#main" data-zh="跳到正文">Skip to content</a>
+    <header class="site-header">
+        <div class="shell header-inner">
+            <nav aria-label="Main navigation" data-zh-aria-label="主导航">
+                <a href="index.html#games" data-zh="游戏">Games</a>
+                <a href="index.html#workbench" data-zh="开发项目">Workbench</a>
+                <a href="resume.html" data-zh="简历">Resume</a>
+            </nav>
+            <div class="header-actions">
+                <button type="button" class="language-toggle" hidden>
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M2 5h12M8 2v3M12 5c-1 5-4 9-10 12M5 9c1.5 3 3.5 5 6 6M12 22l5-12 5 12M13.7 18h6.6"/>
+                    </svg>
+                </button>
+                <a class="header-link" href="tools.html" aria-label="Tools" data-zh-aria-label="工具" title="Tools" data-zh-title="工具"></a>
+            </div>
+        </div>
+    </header>
+
+    <main class="shell tools-page" id="main">
+        <div class="tool-heading">
+            <a class="tools-back" href="tools.html" data-zh="← 全部工具">← All tools</a>
+            <h1 id="normal-title" data-zh="材质贴图生成器">Texture to Material<span>.</span></h1>
+            <p data-zh="从一张纹理生成法线贴图，并估算光滑度、金属度和环境光遮蔽。">Generate a normal map and estimate smoothness, metallic and ambient occlusion from one texture.</p>
+        </div>
+
+        <section class="normal-tool" id="texture-to-normal" aria-labelledby="normal-title">
+            <div class="texture-source">
+                <div class="normal-controls normal-settings">
+                    <div class="normal-file-control">
+                        <label for="normal-file"><span class="button button-primary" data-zh="选择纹理">Choose texture</span></label>
+                        <input id="normal-file" type="file" accept="image/*" aria-label="Choose texture" data-zh-aria-label="选择纹理" aria-describedby="normal-file-help">
+                        <small id="normal-file-help" data-zh="最大尺寸为 4096 × 4096 像素。">Up to 4096 × 4096 pixels.</small>
+                        <span id="normal-file-name"></span>
+                    </div>
+                    <p id="normal-status" role="status"></p>
+                    <label class="normal-option" data-zh="边缘平铺"><input id="normal-tile" type="checkbox" checked> Tile edges</label>
+                    <button class="button button-primary" id="normal-download" type="button" disabled data-zh="下载 PNG">Download PNG</button>
+                </div>
+                <p id="normal-storage-status" role="status" hidden></p>
+                <noscript><p>Enable JavaScript to convert textures in your browser.</p></noscript>
+            </div>
+
+            <div class="map-workspace">
+                <h2 data-zh="材质贴图">Texture maps</h2>
+                <div class="normal-preview-settings">
+                    <label for="normal-map-type" data-zh="输出">Output
+                        <select id="normal-map-type">
+                            <option value="normal" data-zh="法线">Normal</option>
+                            <option value="smoothness" data-zh="光滑度">Smoothness</option>
+                            <option value="metallic" data-zh="金属度">Metallic</option>
+                            <option value="ao" data-zh="环境光遮蔽">AO</option>
+                        </select>
+                    </label>
+                    <label for="normal-preview-filter" data-zh="过滤方式">Filter
+                        <select id="normal-preview-filter">
+                            <option value="linear" data-zh="线性">Linear</option>
+                            <option value="point" data-zh="点采样">Point</option>
+                        </select>
+                    </label>
+                </div>
+                <div class="normal-previews">
+                    <figure class="normal-preview">
+                        <figcaption data-zh="原图">Source</figcaption>
+                        <div class="normal-preview-frame">
+                            <canvas id="normal-source" role="img" aria-label="Source texture preview" data-zh-aria-label="原始纹理预览" hidden></canvas>
+                        </div>
+                    </figure>
+                    <figure class="normal-preview">
+                        <figcaption id="normal-output-label">Normal map</figcaption>
+                        <div class="normal-preview-frame normal-result-frame">
+                            <canvas id="normal-output" role="img" aria-label="Generated normal map preview" data-zh-aria-label="生成的法线贴图预览" hidden></canvas>
+                            <canvas id="material-output" role="img" aria-labelledby="normal-output-label" hidden></canvas>
+                        </div>
+                    </figure>
+                </div>
+
+                <div class="normal-settings map-adjustments">
+                    <div class="map-adjustment" data-map="normal" role="group" aria-label="Normal settings" data-zh-aria-label="法线设置">
+                        <div>
+                            <div class="map-strength-label">
+                                <label for="normal-strength" data-zh="法线强度">Normal Strength</label>
+                                <output id="normal-strength-value" for="normal-strength">2.0</output>
+                            </div>
+                            <input id="normal-strength" type="range" min="0" max="8" step="0.1" value="2">
+                        </div>
+                        <div class="map-options">
+                            <label class="normal-option" data-zh="反转高度"><input id="normal-flip-height" type="checkbox"> Flip Height</label>
+                            <label class="normal-option" data-zh="翻转绿色通道 (DirectX)"><input id="normal-invert-y" type="checkbox"> Flip Green (DirectX)</label>
+                        </div>
+                    </div>
+                    <div class="map-adjustment" data-map="smoothness" role="group" aria-label="Smoothness settings" data-zh-aria-label="光滑度设置">
+                        <div>
+                            <div class="map-strength-label">
+                                <label for="smoothness-offset" data-zh="光滑度偏移">Smoothness Offset</label>
+                                <output id="smoothness-offset-value" for="smoothness-offset">0%</output>
+                            </div>
+                            <input id="smoothness-offset" type="range" min="-100" max="100" step="1" value="0">
+                        </div>
+                        <label class="normal-option" data-zh="反相"><input id="smoothness-invert" type="checkbox"> Invert</label>
+                    </div>
+                    <div class="map-adjustment" data-map="metallic" role="group" aria-label="Metallic settings" data-zh-aria-label="金属度设置">
+                        <div>
+                            <div class="map-strength-label">
+                                <label for="metallic-offset" data-zh="金属度偏移">Metallic Offset</label>
+                                <output id="metallic-offset-value" for="metallic-offset">0%</output>
+                            </div>
+                            <input id="metallic-offset" type="range" min="-100" max="100" step="1" value="0">
+                        </div>
+                        <label class="normal-option" data-zh="反相"><input id="metallic-invert" type="checkbox"> Invert</label>
+                    </div>
+                    <div class="map-adjustment" data-map="ao" role="group" aria-label="Ambient occlusion settings" data-zh-aria-label="环境光遮蔽设置">
+                        <div>
+                            <div class="map-strength-label">
+                                <label for="ao-strength" data-zh="遮蔽强度">AO Strength</label>
+                                <output id="ao-strength-value" for="ao-strength">100%</output>
+                            </div>
+                            <input id="ao-strength" type="range" min="0" max="200" step="1" value="100">
+                        </div>
+                        <label class="normal-option" data-zh="反相"><input id="ao-invert" type="checkbox"> Invert</label>
+                    </div>
+                </div>
+            </div>
+
+            <section class="lighting-tool" aria-labelledby="lighting-title">
+                <h2 id="lighting-title" data-zh="PBR 预览">PBR preview</h2>
+                <div class="lighting-toolbar">
+                    <label for="lighting-mode" data-zh="拖动">Drag
+                        <select id="lighting-mode">
+                            <option value="light" data-zh="光源">Light</option>
+                            <option value="camera" data-zh="相机">Camera</option>
+                        </select>
+                    </label>
+                    <label for="lighting-zoom" data-zh="缩放">Zoom
+                        <input id="lighting-zoom" type="range" min="50" max="300" step="5" value="100">
+                    </label>
+                    <button id="lighting-reset-view" type="button" data-zh="重置视图">Reset view</button>
+                </div>
+                <div class="lighting-viewport" id="lighting-preview">
+                    <canvas id="lighting-canvas" tabindex="0" aria-label="Lit material preview" data-zh-aria-label="材质光照预览" aria-describedby="lighting-help" hidden></canvas>
+                    <span id="lighting-marker" aria-hidden="true" hidden></span>
+                    <p class="normal-preview-empty" id="lighting-empty" data-zh="载入纹理以预览光照">Load a texture to preview lighting</p>
+                </div>
+                <p id="lighting-help" data-zh="拖动或使用方向键移动光源或相机。">Drag or use the arrow keys to move the light or camera.</p>
+                <fieldset class="lighting-map-options">
+                    <legend data-zh="应用贴图">Apply maps</legend>
+                    <label class="normal-option" data-zh="基础色"><input id="lighting-apply-albedo" type="checkbox" checked> Albedo</label>
+                    <label class="normal-option" data-zh="法线"><input id="lighting-apply-normal" type="checkbox" checked> Normal</label>
+                    <label class="normal-option" data-zh="光滑度"><input id="lighting-apply-smoothness" type="checkbox"> Smoothness</label>
+                    <label class="normal-option" data-zh="金属度"><input id="lighting-apply-metallic" type="checkbox"> Metallic</label>
+                    <label class="normal-option" data-zh="环境光遮蔽"><input id="lighting-apply-ao" type="checkbox"> AO</label>
+                </fieldset>
+                <details class="lighting-settings">
+                    <summary data-zh="光照与材质">Lighting and material</summary>
+                    <div class="normal-settings lighting-controls" role="group" aria-label="Lighting and material settings" data-zh-aria-label="光照与材质设置">
+                        <label class="lighting-color" for="lighting-color" data-zh="光源颜色">Light Color
+                            <input id="lighting-color" type="color" value="#ffffff">
+                        </label>
+                        <label for="lighting-intensity" data-zh="光照强度">Light Intensity
+                            <input id="lighting-intensity" type="range" min="0" max="8" step="0.1" value="3">
+                        </label>
+                        <label for="lighting-height" data-zh="光源高度">Light Height
+                            <input id="lighting-height" type="range" min="0.1" max="2" step="0.02" value="0.7">
+                        </label>
+                        <label for="lighting-ambient" data-zh="环境光">Ambient Light
+                            <input id="lighting-ambient" type="range" min="0" max="1" step="0.01" value="0.22">
+                        </label>
+                        <label for="lighting-roughness" data-zh="粗糙度">Roughness
+                            <input id="lighting-roughness" type="range" min="0.05" max="1" step="0.01" value="0.55">
+                        </label>
+                        <label for="lighting-metallic" data-zh="金属度">Metallic
+                            <input id="lighting-metallic" type="range" min="0" max="1" step="0.01" value="0">
+                        </label>
+                    </div>
+                </details>
+            </section>
+        </section>
+    </main>
+
+    <footer class="shell footer-inner">
+        <div class="footer-profile">
+            <a href="https://github.com/rooot16">GitHub</a>
+            <a href="https://silverhawk16.itch.io/">itch.io</a>
+        </div>
+        <a href="#top" data-zh="回到顶部">Back to top</a>
+    </footer>
+</body>
+</html>

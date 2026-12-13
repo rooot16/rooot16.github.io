@@ -3,71 +3,77 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Zeyuan Song, also known as SilverHawk16. Play my game jam projects and explore my gameplay programming work.">
+    <meta name="description" content="Zeyuan Song, also known as rooot16. Play my game jam projects and explore my gameplay programming work." data-zh-content="我是 Zeyuan Song，网名 rooot16。欢迎试玩我的 Game Jam 作品，看看我的游戏开发项目。">
     <meta name="theme-color" content="#14131c">
-    <title>SilverHawk16 | Zeyuan Song</title>
+    <title>rooot16</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=3">
+    <script src="language.js?v=3" defer></script>
     <script src="game-player.js" defer></script>
 </head>
 <body id="top">
-    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="skip-link" href="#main" data-zh="跳到正文">Skip to content</a>
     <header class="site-header">
         <div class="shell header-inner">
-            <a class="brand" href="#top">Home Page</a>
-            <nav aria-label="Main navigation">
-                <a href="#games">Games</a>
-                <a href="#workbench">Workbench</a>
-                <a href="tools.html">Tools</a>
-                <a href="#about">About</a>
+            <nav aria-label="Main navigation" data-zh-aria-label="主导航">
+                <a href="#games" data-zh="游戏">Games</a>
+                <a href="#workbench" data-zh="开发项目">Workbench</a>
+                <a href="resume.html" data-zh="简历">Resume</a>
             </nav>
-            <a class="header-link" href="https://silverhawk16.itch.io/">itch.io</a>
+            <div class="header-actions">
+                <button type="button" class="language-toggle" hidden>
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M2 5h12M8 2v3M12 5c-1 5-4 9-10 12M5 9c1.5 3 3.5 5 6 6M12 22l5-12 5 12M13.7 18h6.6"/>
+                    </svg>
+                </button>
+                <a class="header-link" href="tools.html" aria-label="Tools" data-zh-aria-label="工具" title="Tools" data-zh-title="工具"></a>
+            </div>
         </div>
     </header>
 
     <main id="main">
         <section class="hero shell" aria-labelledby="hero-title">
             <div>
-                <p class="eyebrow"><span class="pixel-spark" aria-hidden="true"></span> Gameplay programmer</p>
+                <p class="eyebrow" data-zh="游戏玩法程序员"><span class="pixel-spark" aria-hidden="true"></span> Gameplay programmer</p>
                 <h1 id="hero-title">Zeyuan Song<span>.</span></h1>
             </div>
             <div>
-                <p class="hero-intro">I make indie games and prototype gameplay systems in Unity and Unreal Engine.</p>
-                <a class="button button-primary" href="#games"><span class="play-icon" aria-hidden="true"></span> Browse games</a>
+                <p class="hero-intro" data-zh="我是游戏玩法程序员，拥有游戏科学与设计理学硕士学位。我参加 Game Jam，也研究自适应 AI，做图形编程。">I am a gameplay programmer with a Master of Science in Game Science and Design. My projects span game jams, adaptive AI research, and graphics programming.</p>
+                <a class="button button-primary" href="#games" data-zh="浏览游戏"><span class="play-icon" aria-hidden="true"></span> Browse games</a>
             </div>
         </section>
 
         <section class="games" id="games" aria-labelledby="games-title">
             <div class="shell section-content">
-                <h2 id="games-title">Pick a game<span>.</span></h2>
+                <h2 id="games-title" data-zh="选个游戏玩">Pick a game<span>.</span></h2>
                 <div class="game-grid">
                     <article class="game-card" id="count-down-dungeon">
                         <a class="game-preview dungeon-cover" href="https://silverhawk16.itch.io/count-down-dungeon"
                             data-game-embed="https://itch.io/embed-upload/18507620?color=14131c"
-                            aria-label="Play Count Down Dungeon">
-                            <img src="assets/count-down-dungeon.png" width="2299" height="1274" alt="A pixel ghost and a blue slime flank the Count Down Dungeon title">
+                            aria-label="Play Count Down Dungeon" data-zh-aria-label="游玩 Count Down Dungeon">
+                            <img src="assets/count-down-dungeon.png" width="2299" height="1274" alt="A pixel ghost and a blue slime flank the Count Down Dungeon title" data-zh-alt="像素幽灵和蓝色史莱姆分列在 Count Down Dungeon 标题两侧">
                             <span class="game-preview-play" aria-hidden="true"><span class="play-icon"></span></span>
                         </a>
                         <div class="game-copy">
                             <p class="game-meta">GMTK Game Jam 2026 <span aria-hidden="true">/</span> Unity</p>
                             <h3>Count Down Dungeon</h3>
-                            <p>Your health is a timer. Hit directional combos to land attacks, dodge enemies, and earn back precious seconds.</p>
+                            <p data-zh="生命值就是倒计时。按方向键打出连招，攻击、闪避，抢回宝贵的每一秒。">Your health is a timer. Hit directional combos to land attacks, dodge enemies, and earn back precious seconds.</p>
                         </div>
                     </article>
 
                     <article class="game-card tango-card">
                         <a class="game-preview tango-cover" href="https://rsolana.itch.io/time-to-tango"
                             data-game-embed="https://itch.io/embed-upload/18101540?color=14131c"
-                            aria-label="Play Time To Tango">
-                            <img src="assets/time-to-tango.png" width="727" height="654" alt="Raymond Coon, the low-poly raccoon from Time To Tango">
+                            aria-label="Play Time To Tango" data-zh-aria-label="游玩 Time To Tango">
+                            <img src="assets/time-to-tango.png" width="727" height="654" alt="Raymond Coon, the low-poly raccoon from Time To Tango" data-zh-alt="Time To Tango 中的低多边形浣熊 Raymond Coon">
                             <span class="game-preview-play" aria-hidden="true"><span class="play-icon"></span></span>
                         </a>
                         <div class="game-copy">
-                            <p class="game-meta">Juniper Dev Game Jam <span aria-hidden="true">/</span> Team project</p>
+                            <p class="game-meta">Juniper Dev Game Jam <span aria-hidden="true">/</span> <span data-zh="团队作品">Team project</span></p>
                             <h3>Time To Tango</h3>
-                            <p>Play a noir raccoon who punches, spins, and flings whatever he can grab. Made with SaphF, War Pancake, Maizapan, and BoringShark.</p>
+                            <p data-zh="化身黑色电影里的浣熊，出拳、旋转，抓到什么就扔什么。与 SaphF、War Pancake、Maizapan 和 BoringShark 共同制作。">Play a noir raccoon who punches, spins, and flings whatever he can grab. Made with SaphF, War Pancake, Maizapan, and BoringShark.</p>
                         </div>
                     </article>
                 </div>
@@ -75,48 +81,37 @@
         </section>
 
         <section class="shell section-content" id="workbench" aria-labelledby="workbench-title">
-            <h2 id="workbench-title">Workbench<span>.</span></h2>
+            <h2 id="workbench-title" data-zh="开发项目">Workbench<span>.</span></h2>
             <ul class="workbench-list">
                 <li>
                     <h3>DX11 Renderer</h3>
-                    <p>A C++ level renderer with shadow mapping, a toggleable minimap, and hot-swappable levels.</p>
-                    <a href="https://github.com/rooot16/DX11-Renderer" aria-label="DX11 Renderer source on GitHub">View source</a>
+                    <p data-zh="用 C++ 编写的关卡渲染器，支持阴影映射、小地图开关和运行时切换关卡。">A C++ level renderer with shadow mapping, a toggleable minimap, and hot-swappable levels.</p>
+                    <a href="https://github.com/rooot16/DX11-Renderer" aria-label="DX11 Renderer source on GitHub" data-zh-aria-label="在 GitHub 上查看 DX11 Renderer 的源码" data-zh="查看源码">View source</a>
                 </li>
                 <li>
                     <h3>BlockTopia</h3>
-                    <p>A team-built falling-block game. I worked on shadows, UI shaders, and the high-score screen.</p>
-                    <a href="https://github.com/rooot16/Tetris_DX11-Rendering" aria-label="BlockTopia source on GitHub">View source</a>
+                    <p data-zh="团队合作开发的方块消除游戏。我负责阴影、界面着色器和高分榜。">A team-built falling-block game. I worked on shadows, UI shaders, and the high-score screen.</p>
+                    <a href="https://github.com/rooot16/Tetris_DX11-Rendering" aria-label="BlockTopia source on GitHub" data-zh-aria-label="在 GitHub 上查看 BlockTopia 的源码">View source</a>
                 </li>
                 <li>
                     <h3>Unity Facility Prototype</h3>
-                    <p>A Unity team prototype where body temperature determines whether turrets can spot you. I worked on grayboxing, lighting, and environment assets.</p>
-                    <a href="https://github.com/rooot16/GSND6250-Final-Project" aria-label="Unity Facility Prototype source on GitHub">View source</a>
+                    <p data-zh="团队用 Unity 制作的游戏原型，角色的体温决定了炮塔能否发现你。我负责关卡白盒、灯光和场景资源。">A Unity team prototype where body temperature determines whether turrets can spot you. I worked on grayboxing, lighting, and environment assets.</p>
+                    <a href="https://github.com/rooot16/GSND6250-Final-Project" aria-label="Unity Facility Prototype source on GitHub" data-zh-aria-label="在 GitHub 上查看 Unity Facility Prototype 的源码">View source</a>
                 </li>
                 <li>
                     <h3>Game AI Coursework</h3>
-                    <p>Unreal Engine coursework exploring pathfinding, perception, and behavior trees.</p>
-                    <a href="https://github.com/rooot16/CS5150-Game-Artificial-Intelligence" aria-label="Game AI Coursework repository on GitHub">View repository</a>
+                    <p data-zh="用虚幻引擎探索寻路、感知和行为树的课程项目。">Unreal Engine coursework exploring pathfinding, perception, and behavior trees.</p>
+                    <a href="https://github.com/rooot16/CS5150-Game-Artificial-Intelligence" aria-label="Game AI Coursework repository on GitHub" data-zh-aria-label="在 GitHub 上查看 Game AI Coursework 仓库" data-zh="查看仓库">View repository</a>
                 </li>
                 <li>
                     <h3>Tower Defense</h3>
-                    <p>A 2D pixel-art tower defense project built in Unity.</p>
+                    <p data-zh="用 Unity 开发的 2D 像素风塔防游戏。">A 2D pixel-art tower defense project built in Unity.</p>
                 </li>
                 <li>
                     <h3>Emergent Pursuit</h3>
-                    <p>A research project on adaptive AI and player immersion.</p>
+                    <p data-zh="研究自适应 AI 对玩家沉浸感的影响。">A research project on adaptive AI and player immersion.</p>
                 </li>
             </ul>
-        </section>
-
-        <section class="shell about" id="about" aria-labelledby="about-title">
-            <div>
-                <h2 id="about-title">About me<span>.</span></h2>
-                <p>I’m Zeyuan Song, a gameplay programmer with a Master of Science in Game Science and Design. My projects span game jams, adaptive AI research, and graphics programming.</p>
-            </div>
-            <div class="about-links">
-                <a class="button button-outline" href="https://github.com/rooot16">GitHub</a>
-                <a class="button button-outline" href="https://silverhawk16.itch.io/">itch.io profile</a>
-            </div>
         </section>
     </main>
 
@@ -124,16 +119,19 @@
         <div class="game-player-bar">
             <h2 id="game-player-title"></h2>
             <form method="dialog">
-                <button class="game-player-close" type="submit" aria-label="Close game" title="Close game" autofocus></button>
+                <button class="game-player-close" type="submit" aria-label="Close game" data-zh-aria-label="关闭游戏" title="Close game" data-zh-title="关闭游戏" autofocus></button>
             </form>
         </div>
-        <iframe class="game-player-frame" title="Game" allow="autoplay; fullscreen *; gamepad" allowfullscreen></iframe>
+        <iframe class="game-player-frame" title="Game" data-zh-title="游戏" allow="autoplay; fullscreen *; gamepad" allowfullscreen></iframe>
         <img class="game-player-poster" alt="" aria-hidden="true">
     </dialog>
 
     <footer class="shell footer-inner">
-        <span>SilverHawk16 · Zeyuan Song</span>
-        <a href="#top">Back to top</a>
+        <div class="footer-profile">
+            <a href="https://github.com/rooot16">GitHub</a>
+            <a href="https://silverhawk16.itch.io/">itch.io</a>
+        </div>
+        <a href="#top" data-zh="回到顶部">Back to top</a>
     </footer>
 </body>
 </html>
